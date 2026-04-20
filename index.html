@@ -79,7 +79,10 @@ ul { list-style: none; }
   transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo);
   transform: translate(-50%, -50%); mix-blend-mode: difference;
 }
-.custom-cursor.expanded { width: 32px; height: 32px; }
+.custom-cursor.expanded {
+  width: 36px; height: 36px; background: transparent;
+  border: 2px solid var(--accent); mix-blend-mode: normal;
+}
 @media (pointer: coarse) { .custom-cursor { display: none; } }
 
 /* ======================================
@@ -160,9 +163,15 @@ ul { list-style: none; }
 }
 .navbar:not(.scrolled) .nav-links a { color: #fff; }
 [data-theme="dark"] .nav-links a { color: #e8e6e3; }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s var(--ease-out-expo);
+}
 .nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { transform: scaleX(1); }
 .nav-links a.active::after {
-  content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%) scaleX(1);
   width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
 .nav-right { display: flex; align-items: center; gap: 1rem; }
@@ -207,9 +216,9 @@ ul { list-style: none; }
 }
 .mobile-menu.open { opacity: 1; pointer-events: all; }
 .mobile-menu a {
-  font-family: var(--font-display); font-size: 2rem; color: #fff; display: block;
-  margin-bottom: 1.5rem; transform: translateX(40px); opacity: 0;
-  transition: transform 0.4s var(--ease-out-expo), opacity 0.4s, color 0.2s;
+  font-family: var(--font-display); font-size: 3rem; font-weight: 500; color: #fff; display: block;
+  margin-bottom: 1.5rem; transform: translateX(60px); opacity: 0;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.5s, color 0.2s;
 }
 .mobile-menu.open a { transform: translateX(0); opacity: 1; }
 .mobile-menu a:hover { color: var(--accent); }
@@ -293,6 +302,15 @@ ul { list-style: none; }
   50% { transform: translateX(-50%) translateY(10px); }
 }
 
+.hero-vertical {
+  position: absolute; right: 2rem; top: 50%; z-index: 2;
+  transform: translateY(-50%) rotate(90deg); transform-origin: center;
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.2);
+  white-space: nowrap; pointer-events: none; user-select: none;
+}
+@media (max-width: 768px) { .hero-vertical { display: none; } }
+
 /* ======================================
    STATS
    ====================================== */
@@ -310,7 +328,7 @@ ul { list-style: none; }
   background: rgba(255,255,255,0.12);
 }
 .stat-number {
-  font-family: var(--font-display); font-size: 3rem; font-weight: 600;
+  font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4rem); font-weight: 600;
   color: var(--accent); line-height: 1;
 }
 .stat-label { font-family: var(--font-body); font-size: 0.875rem; color: rgba(255,255,255,0.55); margin-top: 0.5rem; }
@@ -325,7 +343,13 @@ ul { list-style: none; }
 .section-tag {
   font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em;
   color: var(--tag); margin-bottom: 1rem; font-family: var(--font-body);
+  display: flex; align-items: center; gap: 0.75rem;
 }
+.section-tag::before {
+  content: ''; display: inline-block; width: 24px; height: 2px; background: var(--accent);
+  flex-shrink: 0;
+}
+.section-tag.white::before { background: var(--accent); }
 .section-heading {
   font-family: var(--font-display); font-size: clamp(2rem, 4vw, 4rem); font-weight: 500;
   color: var(--text); margin-bottom: 3rem; letter-spacing: -0.02em;
@@ -346,19 +370,32 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
 /* ======================================
    SERVICES
    ====================================== */
-.services { background: var(--bg); padding: var(--section-pad) 0; }
+.services { background: var(--bg); padding: var(--section-pad) 0; position: relative; }
+.services-watermark {
+  position: absolute; top: clamp(3rem, 6vw, 5rem); left: clamp(1.5rem, 4vw, 4rem);
+  font-family: var(--font-display); font-size: clamp(5rem, 12vw, 10rem); font-weight: 700;
+  color: var(--surface-offset); line-height: 1; pointer-events: none; user-select: none; z-index: 0;
+}
+[data-theme="dark"] .services-watermark { color: rgba(255,255,255,0.03); }
+.services .container { position: relative; z-index: 1; }
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .service-card {
-  background: var(--surface); border-radius: 4px; overflow: hidden;
-  box-shadow: var(--shadow-md); transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
+  background: var(--surface); border-radius: 4px; overflow: hidden; position: relative;
+  box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
 }
-.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.service-card:hover::after { transform: scaleX(1); }
 .service-card-img { aspect-ratio: 4/3; overflow: hidden; }
 .service-card-img img {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform 0.4s var(--ease-out-expo);
 }
-.service-card:hover .service-card-img img { transform: scale(1.05); }
+.service-card:hover .service-card-img img { transform: scale(1.06); }
 .service-card-body { padding: 1.5rem; }
 .service-card-body h3 {
   font-family: var(--font-display); font-size: 1.25rem; font-weight: 500;
@@ -386,6 +423,7 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
 .project-card {
   position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 1/1;
   cursor: pointer; transition: opacity 0.28s, transform 0.28s;
+  border: 1px solid rgba(255,255,255,0.08);
 }
 .projects-grid .project-card:first-child { aspect-ratio: 16/9; }
 .project-card img { width: 100%; height: 100%; object-fit: cover; }
@@ -488,30 +526,32 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
    TESTIMONIALS
    ====================================== */
 .testimonials { background: var(--dark); padding: var(--section-pad) 0; overflow: hidden; }
-.testimonials .container { overflow: visible; }
-.testimonials-marquee {
-  display: flex; gap: 1.5rem; width: max-content;
-  animation: marqueeScroll 30s linear infinite;
+.testimonials-wrapper { position: relative; }
+.testimonials-track {
+  display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 1rem;
 }
-.testimonials-marquee:hover { animation-play-state: paused; }
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+.testimonials-track::-webkit-scrollbar { display: none; }
 .testimonial-card {
-  flex: 0 0 min(420px, 80vw); scroll-snap-align: start;
-  background: var(--surface); border-radius: 8px; padding: 2.5rem;
+  flex: 0 0 min(480px, 85vw); scroll-snap-align: start;
+  background: var(--surface); border-radius: 8px; padding: 2.5rem; position: relative;
   transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
-  cursor: grab; user-select: none;
 }
 .testimonial-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+.testimonial-card::before {
+  content: '\201C'; position: absolute; top: 1.25rem; left: 1.5rem;
+  font-family: Georgia, serif; font-size: 5rem; color: var(--accent); opacity: 0.12;
+  line-height: 1; pointer-events: none;
 }
 .testimonial-stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 3px; }
-.testimonial-quote-mark { font-family: Georgia, serif; font-size: 3.5rem; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
-.testimonial-card blockquote { font-size: 1rem; color: var(--text); margin-bottom: 1.5rem; line-height: 1.7; font-style: italic; }
-.testimonial-footer { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-card blockquote {
+  font-size: 1rem; color: var(--text); margin-bottom: 1.5rem; line-height: 1.7;
+  font-style: italic; position: relative; z-index: 1;
+}
+.testimonial-footer { display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1; }
 .testimonial-avatar {
   width: 40px; height: 40px; border-radius: 50%; background: var(--accent);
   display: flex; align-items: center; justify-content: center;
@@ -519,11 +559,23 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
 }
 .testimonial-name { font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--text); }
 .testimonial-role { font-size: 0.8rem; color: var(--tag); }
-.testimonials-drag-hint {
-  text-align: center; margin-top: 2rem; color: rgba(255,255,255,0.3);
-  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+.testimonials-nav {
+  display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem;
 }
-.testimonials-drag-hint svg { width: 16px; height: 16px; vertical-align: middle; margin-right: 0.4rem; stroke: rgba(255,255,255,0.3); }
+.testimonial-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  transition: background 0.2s, border-color 0.2s;
+}
+.testimonial-btn:hover { background: var(--accent); border-color: var(--accent); }
+.testimonial-btn:active { transform: scale(0.97); }
+.testimonial-btn svg { width: 18px; height: 18px; }
+.testimonial-dots { display: flex; gap: 8px; }
+.testimonial-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25);
+  transition: background 0.3s, transform 0.3s; cursor: pointer; border: none;
+}
+.testimonial-dot.active { background: var(--accent); transform: scale(1.25); }
 
 /* ======================================
    CTA BANNER
@@ -817,6 +869,7 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
     <div class="scroll-indicator" aria-hidden="true">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
+    <div class="hero-vertical" aria-hidden="true">ASPIRE HOMES PROPERTIES</div>
   </section>
 
   <!-- STATS -->
@@ -843,6 +896,7 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
 
   <!-- SERVICES -->
   <section class="services" id="services">
+    <div class="services-watermark" aria-hidden="true">SERVICES</div>
     <div class="container">
       <p class="section-tag reveal">What We Do</p>
       <h2 class="section-heading reveal">Everything Your Property Needs.</h2>
@@ -1033,85 +1087,56 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
     <div class="container">
       <p class="section-tag white reveal">Client Stories</p>
       <h2 class="section-heading white reveal">What Our Clients Say.</h2>
-    </div>
-    <div class="testimonials-marquee" id="testimonialsMarquee">
-      <article class="testimonial-card">
-        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote>Aspire completely transformed our home. Professional, creative, and always on time.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">RM</div>
-          <div><div class="testimonial-name">Rahul M.</div><div class="testimonial-role">Villa Renovation</div></div>
+      <div class="testimonials-wrapper">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Aspire completely transformed our home. Professional, creative, and always on time.</blockquote>
+            <div class="testimonial-footer">
+              <div class="testimonial-avatar">RM</div>
+              <div><div class="testimonial-name">Rahul M.</div><div class="testimonial-role">Villa Renovation</div></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Our living room looks straight out of a magazine. They listened to every detail.</blockquote>
+            <div class="testimonial-footer">
+              <div class="testimonial-avatar">PS</div>
+              <div><div class="testimonial-name">Priya S.</div><div class="testimonial-role">Interior Design</div></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Honest pricing, beautiful results. I'd recommend Aspire to anyone building a home.</blockquote>
+            <div class="testimonial-footer">
+              <div class="testimonial-avatar">AK</div>
+              <div><div class="testimonial-name">Arjun K.</div><div class="testimonial-role">New Construction</div></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>From planning to handover, Aspire made our dream home a reality. Highly professional team.</blockquote>
+            <div class="testimonial-footer">
+              <div class="testimonial-avatar">NS</div>
+              <div><div class="testimonial-name">Neha S.</div><div class="testimonial-role">Home Construction</div></div>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="testimonial-card">
-        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote>Our living room looks straight out of a magazine. They listened to every detail.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">PS</div>
-          <div><div class="testimonial-name">Priya S.</div><div class="testimonial-role">Interior Design</div></div>
+        <div class="testimonials-nav">
+          <button class="testimonial-btn" id="testPrev" aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="testimonial-dots" id="testDots">
+            <button class="testimonial-dot active" data-index="0" aria-label="Go to testimonial 1"></button>
+            <button class="testimonial-dot" data-index="1" aria-label="Go to testimonial 2"></button>
+            <button class="testimonial-dot" data-index="2" aria-label="Go to testimonial 3"></button>
+            <button class="testimonial-dot" data-index="3" aria-label="Go to testimonial 4"></button>
+          </div>
+          <button class="testimonial-btn" id="testNext" aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
-      </article>
-      <article class="testimonial-card">
-        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote>Honest pricing, beautiful results. I'd recommend Aspire to anyone building a home.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">AK</div>
-          <div><div class="testimonial-name">Arjun K.</div><div class="testimonial-role">New Construction</div></div>
-        </div>
-      </article>
-      <article class="testimonial-card">
-        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote>From planning to handover, Aspire made our dream home a reality. Highly professional team.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">NS</div>
-          <div><div class="testimonial-name">Neha S.</div><div class="testimonial-role">Home Construction</div></div>
-        </div>
-      </article>
-      <!-- Duplicated for seamless loop -->
-      <article class="testimonial-card" aria-hidden="true">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <blockquote>Aspire completely transformed our home. Professional, creative, and always on time.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">RM</div>
-          <div><div class="testimonial-name">Rahul M.</div><div class="testimonial-role">Villa Renovation</div></div>
-        </div>
-      </article>
-      <article class="testimonial-card" aria-hidden="true">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <blockquote>Our living room looks straight out of a magazine. They listened to every detail.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">PS</div>
-          <div><div class="testimonial-name">Priya S.</div><div class="testimonial-role">Interior Design</div></div>
-        </div>
-      </article>
-      <article class="testimonial-card" aria-hidden="true">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <blockquote>Honest pricing, beautiful results. I'd recommend Aspire to anyone building a home.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">AK</div>
-          <div><div class="testimonial-name">Arjun K.</div><div class="testimonial-role">New Construction</div></div>
-        </div>
-      </article>
-      <article class="testimonial-card" aria-hidden="true">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <blockquote>From planning to handover, Aspire made our dream home a reality. Highly professional team.</blockquote>
-        <div class="testimonial-footer">
-          <div class="testimonial-avatar">NS</div>
-          <div><div class="testimonial-name">Neha S.</div><div class="testimonial-role">Home Construction</div></div>
-        </div>
-      </article>
-    </div>
-    <div class="testimonials-drag-hint reveal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="5 12 1 12"/><polyline points="23 12 19 12"/><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/></svg>
-      Hover to pause &middot; Drag to explore
+      </div>
     </div>
   </section>
 
@@ -1276,10 +1301,29 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
     setTimeout(() => {
       introOverlay.classList.add('done');
       heroTag.classList.add('animate');
-      heroH1.classList.add('animate');
-      heroSub.classList.add('animate');
-      heroCta.classList.add('animate');
     }, 2400);
+    setTimeout(() => heroH1.classList.add('animate'), 2520);
+    setTimeout(() => heroSub.classList.add('animate'), 2640);
+    setTimeout(() => heroCta.classList.add('animate'), 2760);
+  }
+
+  /* =-=-=- Hero Parallax Mousemove =-=-=- */
+  if (!prefersReducedMotion) {
+    const heroEl = document.querySelector('.hero');
+    const heroBgEl = heroEl.querySelector('.hero-bg');
+    let hpx = 0, hpy = 0, htx = 0, hty = 0;
+    heroEl.addEventListener('mousemove', (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      htx = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+      hty = ((e.clientY - rect.top) / rect.height - 0.5) * 15;
+    });
+    function heroParallaxLoop() {
+      hpx += (htx - hpx) * 0.08;
+      hpy += (hty - hpy) * 0.08;
+      heroBgEl.style.transform = 'translate(' + hpx + 'px,' + hpy + 'px)';
+      requestAnimationFrame(heroParallaxLoop);
+    }
+    requestAnimationFrame(heroParallaxLoop);
   }
 
   /* =-=-=- Navbar Scroll =-=-=- */
@@ -1332,7 +1376,7 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
   });
 
   mobileLinks.forEach((link, i) => {
-    link.style.transitionDelay = (i * 60) + 'ms';
+    link.style.transitionDelay = (i * 80) + 'ms';
     link.addEventListener('click', () => {
       hamburger.classList.remove('active');
       mobileMenu.classList.remove('open');
@@ -1395,83 +1439,68 @@ section.dark-section { border-bottom-color: rgba(255,255,255,0.08); }
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
       const filter = tab.dataset.filter;
+      let delay = 0;
       projectCards.forEach(card => {
         const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('hidden', !match);
-        if (match) {
+        if (!match) {
+          card.style.transition = 'opacity 0.2s, transform 0.2s';
           card.style.opacity = '0';
-          card.style.transform = 'scale(0.96)';
-          requestAnimationFrame(() => {
-            card.style.transition = 'opacity 0.28s, transform 0.28s';
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          });
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => { card.classList.add('hidden'); }, 200);
         }
       });
+      setTimeout(() => {
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          if (match) {
+            card.classList.remove('hidden');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              card.style.transition = 'opacity 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.35s cubic-bezier(0.16,1,0.3,1)';
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, delay);
+            delay += 80;
+          }
+        });
+      }, 220);
     });
   });
 
-  /* =-=-=- Testimonials Marquee + Drag =-=-=- */
-  const marquee = document.getElementById('testimonialsMarquee');
-  let isDragging = false, startX = 0, scrollStart = 0, dragDelta = 0;
+  /* =-=-=- Testimonials Carousel =-=-=- */
+  const track = document.getElementById('testimonialsTrack');
+  const testPrev = document.getElementById('testPrev');
+  const testNext = document.getElementById('testNext');
+  const testDots = document.querySelectorAll('.testimonial-dot');
+  const tCards = track.querySelectorAll('.testimonial-card');
+  let currentSlide = 0;
 
-  // Drag to scroll — pauses animation, moves manually
-  marquee.addEventListener('mousedown', function(e) {
-    isDragging = true;
-    startX = e.pageX;
-    dragDelta = 0;
-    marquee.style.animationPlayState = 'paused';
-    marquee.style.cursor = 'grabbing';
-    var cs = getComputedStyle(marquee);
-    var matrix = new DOMMatrix(cs.transform);
-    scrollStart = matrix.m41; // current translateX
+  function goToSlide(index) {
+    if (index < 0) index = tCards.length - 1;
+    if (index >= tCards.length) index = 0;
+    currentSlide = index;
+    tCards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    testDots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+  testPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+  testNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+  testDots.forEach(dot => {
+    dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index, 10)));
   });
-  document.addEventListener('mousemove', function(e) {
-    if (!isDragging) return;
-    dragDelta = e.pageX - startX;
-    marquee.style.animation = 'none';
-    marquee.style.transform = 'translateX(' + (scrollStart + dragDelta) + 'px)';
-  });
-  document.addEventListener('mouseup', function() {
-    if (!isDragging) return;
-    isDragging = false;
-    marquee.style.cursor = 'grab';
-    // Resume CSS animation from current position
-    var cs = getComputedStyle(marquee);
-    var matrix = new DOMMatrix(cs.transform);
-    var currentX = matrix.m41;
-    var totalWidth = marquee.scrollWidth / 2;
-    // Normalize position within the loop range
-    var normalized = ((currentX % totalWidth) + totalWidth) % totalWidth;
-    var pct = (normalized / totalWidth) * 100;
-    marquee.style.transform = '';
-    marquee.style.animation = '';
-    marquee.style.animationDelay = '-' + (30 * (1 - pct / 100)) + 's';
-    marquee.style.animationPlayState = 'running';
-  });
-  // Touch support
-  marquee.addEventListener('touchstart', function(e) {
-    isDragging = true;
-    startX = e.touches[0].pageX;
-    dragDelta = 0;
-    marquee.style.animationPlayState = 'paused';
-    var cs = getComputedStyle(marquee);
-    var matrix = new DOMMatrix(cs.transform);
-    scrollStart = matrix.m41;
+
+  let scrollTimeout;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      const cardWidth = tCards[0].offsetWidth + 24;
+      const newIndex = Math.round(track.scrollLeft / cardWidth);
+      if (newIndex !== currentSlide && newIndex >= 0 && newIndex < tCards.length) {
+        currentSlide = newIndex;
+        testDots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }
+    }, 100);
   }, { passive: true });
-  marquee.addEventListener('touchmove', function(e) {
-    if (!isDragging) return;
-    dragDelta = e.touches[0].pageX - startX;
-    marquee.style.animation = 'none';
-    marquee.style.transform = 'translateX(' + (scrollStart + dragDelta) + 'px)';
-  }, { passive: true });
-  marquee.addEventListener('touchend', function() {
-    if (!isDragging) return;
-    isDragging = false;
-    marquee.style.transform = '';
-    marquee.style.animation = '';
-    marquee.style.animationPlayState = 'running';
-  });
 
   /* =-=-=- Consultation Modal =-=-=- */
   const consultModal = document.getElementById('consultModal');
